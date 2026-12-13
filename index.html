@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131634">
+<title>AstroPop · UniverseTBD</title>
+<meta name="description" content="Join UniverseTBD online for AstroPop on Thursday, 17 December. If you’ve been doing astronomy with AI, can we please see what you’ve found?">
+<link rel="icon" type="image/png" href="utbd_blue_transparent_bg.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#about" class="skip">Skip to event details</a>
+<svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.7 9 14 10 23 12 14 13.8 13.7 15.2 12 24 10.4 15.2 10 13.8 1 12 10 10.1 10.3 9 12 0Z"/></symbol>
+ <symbol id="stars" viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3Z"/><path d="M19 1v7M15.5 4.5h7M20.5 17v4m-2-2h4"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 2v5M16.5 2v5M3 10h18"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M11.5 21H5.8A2.8 2.8 0 0 1 3 18.2V7.8A2.8 2.8 0 0 1 5.8 5h12.4A2.8 2.8 0 0 1 21 7.8V12M7.5 2v5M16.5 2v5M3 10h18M18 14v8m-4-4h8"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.3V12l4.25 2.5"/></symbol>
+ <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5.5" width="13.5" height="13" rx="3"/><path d="M15.5 10 22 6v12l-6.5-4Z"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M5 18a8 8 0 0 1-3-6.5C2 6.5 6.5 3 12 3s10 3.5 10 8.5S17.5 20 12 20a12 12 0 0 1-3.8-.6L3 21Z"/><path d="M8 11.6h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+</svg>
+<main>
+<section id="home" class="hero" aria-label="AstroPop event">
+ <div class="landscape" role="img" aria-label="A stargazer in an orange coat and a black cat look across the hills towards a moonlit observatory."></div>
+ <div id="sky" aria-hidden="true"><i class="meteor m1"></i><i class="meteor m2"></i></div>
+ <header>
+   <a class="brand" href="https://universetbd.org/" target="_blank" rel="noopener"><img src="utbd_blue_transparent_bg.png" width="700" height="700" alt="">UniverseTBD</a>
+   <nav id="navigation" aria-label="Main">
+     <a href="#about">About</a><a href="#schedule">Schedule</a><a href="#faq">FAQ</a>
+   </nav>
+   <div class="head-actions">
+    <button class="btn outline save" aria-label="Add to calendar" data-dialog="calendarModal"><svg class="ico"><use href="#add"/></svg><span>Add to calendar</span></button>
+    <button class="icon-btn menu" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
+   </div>
+ </header>
+ <div class="hero-content">
+  <h1><img src="wordmark.svg" width="993" height="208" alt="AstroPop"></h1>
+  <p class="tagline">If you’ve been doing astronomy with AI,<br> can we <em>please</em> see what you’ve found?</p>
+  <div class="when">
+    <span><svg class="ico"><use href="#calendar"/></svg><time datetime="2026-12-17">Thursday, 17 December 2026</time></span>
+    <span><svg class="ico"><use href="#clock"/></svg><time datetime="2026-12-17T17:30:00Z">9:30–11:00 AM PT</time></span>
+    <span><svg class="ico"><use href="#video"/></svg>Online</span>
+  </div>
+  <div class="actions">
+   <button class="btn primary" data-dialog="shareModal"><svg class="ico"><use href="#stars"/></svg>Share a discovery</button>
+   <button class="btn outline" data-dialog="joinModal"><svg class="ico"><use href="#chat"/></svg><span data-join-label>How to join</span></button>
+  </div>
+ </div>
+ <div class="constellation" role="group" aria-label="Pop a star for a little trivia about the Universe">
+   <button class="star s1" data-index="0" aria-label="Pop a star for Universe trivia, star 1 of 2"><svg class="ico"><use href="#spark"/></svg><span>Pop a star</span></button>
+   <button class="star s2" data-index="1" aria-label="Pop a star for Universe trivia, star 2 of 2"><svg class="ico"><use href="#spark"/></svg></button>
+ </div>
+ <div class="sky-controls">
+   <button id="motion" aria-label="Pause sky" title="Pause sky" class="glass icon-btn"><svg class="ico"><use href="#pause"/></svg></button>
+ </div>
+ <a class="scroll" href="#about" aria-label="Explore AstroPop"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></a>
+</section>
+
+<div class="below">
+<section id="about" class="frame duo">
+ <div class="story">
+   <p class="eyebrow"><svg class="ico"><use href="#spark"/></svg>A note from UniverseTBD</p>
+   <h2>Why AstroPop?</h2>
+   <p>On 12 April 2023, a few of us got chatting on Twitter about using Auto-GPT for astronomy. By the next day, UniverseTBD had a Slack. We’re still chatting.</p>
+   <p>We now suspect a fair few of our friends exploring with AI have loved astronomy all along. So we thought we’d try a little experiment.</p>
+   <p>What happens if we get them in the same room as our astro friends for 90 minutes?</p>
+   <p>(Some of you will have to introduce yourselves to yourselves.)</p>
+   <p>It’s a pop-up because we’ve only planned as far as Thursday.</p>
+ </div>
+ <figure class="experiment">
+  <figcaption><span>A dip in starlight</span><small>Simulated data</small></figcaption>
+  <svg id="curve" viewBox="0 0 430 192" role="img" aria-label="Example of a star whose brightness dips at one point in time">
+    <g fill="none" stroke="currentColor" opacity=".15"><path d="M40 24h372M40 60h372M40 96h372M40 132h372M40 168h372"/></g>
+    <rect x="210" y="11" width="49" height="158" rx="5" fill="#ffc96e" opacity=".075"/>
+    <g fill="currentColor" font-size="13"><text text-anchor="middle" x="221" y="188">Time</text><text transform="translate(17 92) rotate(-90)" text-anchor="middle">Brightness</text></g>
+    <g id="samples"></g>
+  </svg>
+  <button class="switch" role="switch" aria-checked="false" id="comparison"><i></i>Compare nearby stars</button>
+  <p id="clue" aria-live="polite">Say your model picked out this star. See the dip? We’re already thinking of names for the planet.</p>
+ </figure>
+</section>
+<section id="schedule" class="frame program">
+ <div class="section-head">
+  <div><p class="eyebrow"><svg class="ico"><use href="#spark"/></svg>90 minutes online</p><h2 id="program-title">Thursday’s plan</h2></div>
+  <div class="zone"><span id="date-label" aria-live="polite">Thursday, 17 December 2026</span>
+   <label><svg class="ico"><use href="#globe"/></svg><select id="zone" aria-label="Schedule time zone"><option value="America/Los_Angeles">Pacific time</option><option value="America/New_York">Eastern time</option><option value="UTC">UTC</option></select></label>
+  </div>
+ </div>
+ <article id="show-tell">
+   <div class="slot"><time id="slot1" datetime="2026-12-17T17:30:00Z">9:30–10:30 AM</time><span>60 minutes</span></div>
+   <div><h3>A cosmic show &amp; tell</h3>
+   <p>What were you looking for, and what did you find? Bring one slide and tell us how you used AI in your search. We’ll leave plenty of time for conversation.</p>
+   <p>The one and only Nolan will join us on <span id="guest-day">Thursday</span>. While searching for Planet Nine with Claude, he found a <a class="story-link" title="Read about Nolan Koblischke’s discovery on Anthropic’s blog" href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data" target="_blank" rel="noopener noreferrer">dwarf planet candidate in archival TESS images</a>.</p>
+   <a class="inline deck-link" href="https://docs.google.com/presentation/d/1RI86jJlo0xnJJ7W8mE3t0GVR-IVVo6PO0MskwJm_wvc/edit?usp=drivesdk" data-deck target="_blank" rel="noopener noreferrer">Open the shared Google Slides deck</a></div>
+ </article>
+ <article>
+   <div class="slot"><time id="slot2" datetime="2026-12-17T18:30:00Z">10:30–11:00 AM</time><span>30 minutes</span></div>
+   <div><h3>Where do we go from here?</h3><p>We’ll spend the last half hour discussing how to organise ourselves across the AI, astronomy and citizen science communities.</p></div>
+ </article>
+</section>
+<section id="faq" class="frame questions">
+ <div><p class="eyebrow"><svg class="ico"><use href="#spark"/></svg>FAQ</p><h2>Taking part</h2></div>
+ <div class="answers">
+   <details><summary>What if I’m not sure I’ve found anything?</summary><p>Bring it along. We can have a look together.</p></details>
+   <details><summary>Can I just come and listen?</summary><p>Of course! You don’t need a slide or any previous experience with AI or astronomy.</p></details>
+   <details><summary>What should I put on my slide?</summary><p>Start with the image or plot you’d post on X. What did you ask the model? And what would you like to ask us? Please credit your collaborators and data sources. Only share work you have permission to present.</p><button class="inline" data-dialog="shareModal">How to add your slide</button></details>
+   <details><summary>How do I join?</summary><p data-room-note>We’re meeting online. We’ll put the link here before we start.</p><button class="inline" data-dialog="joinModal">See joining details</button></details>
+   <details><summary>What happens after Thursday?</summary><p>It’s TBD, but it’s TBD together.</p></details>
+ </div>
+</section>
+<footer class="frame">
+ <a class="brand" href="https://universetbd.org/" target="_blank" rel="noopener"><img src="utbd_blue_transparent_bg.png" width="700" height="700" alt="">UniverseTBD</a>
+ <span>Democratising science for everyone</span>
+ <div><a href="https://discord.com/invite/CcPfhePkmT" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://x.com/universe_tbd" rel="noopener" target="_blank">X</a><a href="mailto:exec@universetbd.org">Contact</a></div>
+</footer>
+</div>
+</main>
+<dialog id="calendarModal" aria-labelledby="calendar-title">
+ <button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+ <p class="eyebrow"><svg class="ico"><use href="#calendar"/></svg>AstroPop</p>
+ <h2 id="calendar-title">Add to calendar</h2>
+ <p>Thursday, 17 December 2026<br><strong>9:30–11:00 AM Pacific</strong></p>
+ <p class="local-time"></p>
+ <div class="choices">
+  <a class="btn primary" id="google" target="_blank" rel="noopener">Google Calendar</a>
+  <a class="btn outline" href="AstroPop.ics" download="AstroPop.ics" id="ical"><svg class="ico"><use href="#download"/></svg>Apple, Outlook &amp; other calendars</a>
+ </div>
+ <p class="note" data-calendar-note>We’ll post the meeting link here before the event.</p>
+</dialog>
+<dialog id="joinModal" aria-labelledby="join-title">
+ <button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+ <p class="eyebrow"><svg class="ico"><use href="#video"/></svg>Online event</p>
+ <h2 id="join-title">Join AstroPop</h2>
+ <p>Thursday, 17 December 2026<br><strong>9:30–11:00 AM Pacific</strong></p>
+ <p class="local-time"></p>
+ <p data-room-note>We’ll put the meeting link here before we start. In the meantime, you can save the date below.</p>
+ <div class="choices">
+  <a data-room class="btn primary" target="_blank" rel="noopener" hidden>Join the meeting</a>
+  <button class="btn primary" data-dialog="calendarModal"><svg class="ico"><use href="#add"/></svg>Add to calendar</button>
+  <button class="inline" data-dialog="shareModal">I’d like to present</button>
+ </div>
+</dialog>
+<dialog id="shareModal" class="wide" aria-labelledby="share-title">
+ <button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+ <p class="eyebrow"><svg class="ico"><use href="#stars"/></svg>For presenters</p>
+ <h2 id="share-title">Show us what you found</h2>
+ <p>In the shared deck, right-click slide 1 and choose <strong>Duplicate slide</strong>. Move your copy to the end and leave the original for the next person.</p>
+ <img src="slide.png" alt="AstroPop template with a night sky illustration for you to replace, space for credits and four prompts about your discovery." width="1280" height="720">
+ <div class="choices">
+  <a class="btn primary" href="https://docs.google.com/presentation/d/1RI86jJlo0xnJJ7W8mE3t0GVR-IVVo6PO0MskwJm_wvc/edit?usp=drivesdk" data-deck target="_blank" rel="noopener noreferrer">Open the shared Google Slides deck</a>
+ </div>
+ <p class="note">On your slide, select the night sky and choose <strong>Replace image</strong> to add your plot. Fill in the text in brackets.</p>
+</dialog>
+<dialog id="triviaModal" aria-labelledby="fact-title" aria-describedby="fact-text">
+ <button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+ <p class="eyebrow"><svg class="ico"><use href="#spark"/></svg>Universe trivia</p>
+ <div id="current-fact" aria-live="polite" aria-atomic="true">
+  <h2 id="fact-title"></h2>
+  <p id="fact-text"></p>
+ </div>
+ <a id="fact-source" class="inline" target="_blank" rel="noopener noreferrer">NASA Science</a>
+ <div class="choices">
+  <button class="btn primary" id="next-fact"><svg class="ico"><use href="#stars"/></svg>Pop another star</button>
+  <button class="inline" id="copy">Copy fact</button>
+ </div>
+ <p class="note" role="status" id="copy-status"></p>
+</dialog>
+<script src="app.js"></script>
+</body></html>

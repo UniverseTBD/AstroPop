@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//UniverseTBD//AstroPop//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:astropop-20261217@universetbd.org
+DTSTAMP:20261212T221930Z
+SEQUENCE:7
+DTSTART:20261217T173000Z
+DTEND:20261217T190000Z
+SUMMARY:AstroPop by UniverseTBD
+LOCATION:Online
+DESCRIPTION:Join us at AstroPop for a conversation about discoveries made 
+ with AI. For the first hour\, we’ll share what we found and how we foun
+ d it. Bring one slide if you’d like to present. You’re also very welc
+ ome to listen in. We’ll spend the last half hour discussing how to orga
+ nise ourselves across the AI\, astronomy and citizen science communities.
+ \nShared slides: https://docs.google.com/presentation/d/1RI86jJlo0xnJJ7W8
+ mE3t0GVR-IVVo6PO0MskwJm_wvc/edit?usp=drivesdk\nOnline. Meeting link to fo
+ llow.
+END:VEVENT
+END:VCALENDAR
