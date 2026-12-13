@@ -127,17 +127,23 @@ article p{max-width:38em}
 .inline{margin-top:1.05rem;line-height:1.65}
 .inline:hover,.answers a:hover{color:var(--cream)}
 .questions{grid-template-columns:38fr 54fr;gap:8%;align-items:start}
-details{border-bottom:1px solid var(--line)}
-details[open]{padding-bottom:1.65rem}
-summary{position:relative;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:1.16rem;font-weight:600;letter-spacing:-.02em;line-height:1.36;padding:1.6rem 2.1rem 1.6rem 0}
+.answers details{border-bottom:1px solid var(--line)}
+.answers details[open]{padding-bottom:1.65rem}
+.answers summary{position:relative;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:1.16rem;font-weight:600;letter-spacing:-.02em;line-height:1.36;padding:1.6rem 2.1rem 1.6rem 0}
 summary::-webkit-details-marker{display:none}
-summary:before,summary:after{content:"";position:absolute;right:0;width:17px;height:1.5px;border-radius:3px;background:var(--gold);transition:transform .25s}
-summary:after{transform:rotate(90deg)}
-details[open] summary:after{transform:none}
+.answers summary:before,.answers summary:after{content:"";position:absolute;right:0;width:17px;height:1.5px;border-radius:3px;background:var(--gold);transition:transform .25s}
+.answers summary:after{transform:rotate(90deg)}
+.answers details[open] summary:after{transform:none}
 .answers p{max-width:33em}
 footer.frame{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2.6rem 0 3rem}
-footer span{color:#c2cde7;font-size:.96rem}
-footer div{display:flex;gap:1.35rem}
+footer>span{color:#c2cde7;font-size:.96rem}
+.footer-links{position:relative;display:flex;gap:1.35rem;align-items:center}
+#contact summary{display:block;list-style:none;padding:.65rem 0;transition:color .2s}
+#contact summary:hover,#contact[open] summary{color:var(--gold)}
+.contact-card{position:absolute;right:0;bottom:calc(100% + .4rem);z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;width:max-content;max-width:84vw;padding:.75rem 1rem;border:1px solid #ffffff38;border-radius:16px;background:#101a3b;box-shadow:0 10px 30px #0004}
+#contact-email{color:var(--cream);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+#copy-email{min-height:2.75rem;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#copy-email:hover{color:var(--cream)}
 footer .brand{font-size:1.24rem}
 dialog{width:min(92vw,475px);max-width:100%;max-height:90svh;margin:auto;border:1px solid #ffffff38;border-radius:26px;background:radial-gradient(ellipse at 100% -30%,#2c4079,transparent 60%),#101a3b;color:var(--cream);padding:clamp(25px,4vw,40px);box-shadow:0 25px 70px #0005}
 dialog::backdrop{background:#03071cd1;backdrop-filter:blur(6px)}
@@ -178,7 +184,7 @@ body:has(dialog[open]){overflow:hidden}
  .frame h2{font-size:3.1rem}
  .frame{width:min(87%,686px)}
  .slot time{font-size:1.25rem}
- footer.frame{flex-wrap:wrap}footer span{display:none}
+ footer.frame{flex-wrap:wrap}footer>span{display:none}
 }
 @media(max-width:730px){
  header{padding:1.25rem 5vw;justify-content:space-between;gap:.75rem}
@@ -207,6 +213,7 @@ body:has(dialog[open]){overflow:hidden}
  .questions{gap:1rem}
  
  footer.frame{padding:2rem 0;flex-direction:column;align-items:flex-start;gap:1.4rem}
+ .contact-card{left:0;right:auto}
 }
 @media(max-width:550px){
  .brand{font-size:1.14rem;gap:.35rem}
@@ -234,7 +241,7 @@ body:has(dialog[open]){overflow:hidden}
  .frame h2{font-size:2.5rem}
  .slot{justify-content:space-between}
  .zone{gap:.45rem .9rem}
- summary{font-size:1.07rem}
+ .answers summary{font-size:1.07rem}
  .frame #clue{min-height:6.1em}
 }
 /* On small phones, keep the pause control just clear of the observatory. */

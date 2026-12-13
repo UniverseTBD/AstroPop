@@ -115,6 +115,29 @@ all('dialog').forEach(dialog=>{
   });
   dialog.addEventListener('close',()=>{if(!$('dialog[open]')&&lastFocus) lastFocus.focus({preventScroll:true})});
 });
+const contact=$('#contact'),email=$('#contact-email'),copyEmail=$('#copy-email');
+copyEmail.hidden=false;
+contact.addEventListener('toggle',()=>{copyEmail.textContent='Copy email'});
+copyEmail.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(email.textContent);
+    copyEmail.textContent='Copied!';
+  }catch{
+    if(!contact.open)return;
+    window.getSelection()?.selectAllChildren(email);
+    copyEmail.textContent='Use Copy on your device';
+  }
+});
+document.addEventListener('click',event=>{
+  if(contact.open&&!contact.contains(event.target))contact.open=false;
+});
+contact.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&contact.open){
+    contact.open=false;
+    contact.querySelector('summary').focus({preventScroll:true});
+  }
+});
+
 const facts=[
   [
     "A pair of stars with tree rings",
