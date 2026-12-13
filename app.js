@@ -117,7 +117,10 @@ all('dialog').forEach(dialog=>{
 });
 const contact=$('#contact'),email=$('#contact-email'),copyEmail=$('#copy-email');
 copyEmail.hidden=false;
-contact.addEventListener('toggle',()=>{copyEmail.textContent='Copy email'});
+contact.addEventListener('toggle',()=>{
+  copyEmail.textContent='Copy email';
+  if(contact.open)contact.scrollIntoView({block:'nearest'});
+});
 copyEmail.addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText(email.textContent);

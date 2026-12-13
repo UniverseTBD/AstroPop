@@ -142,7 +142,7 @@ footer>span{color:#c2cde7;font-size:.96rem}
 #contact summary:hover,#contact[open] summary{color:var(--gold)}
 .contact-card{position:absolute;right:0;bottom:calc(100% + .4rem);z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;width:max-content;max-width:84vw;padding:.75rem 1rem;border:1px solid #ffffff38;border-radius:16px;background:#101a3b;box-shadow:0 10px 30px #0004}
 #contact-email{color:var(--cream);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-#copy-email{min-height:2.75rem;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#copy-email{min-width:5.4em;min-height:2.75rem;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 #copy-email:hover{color:var(--cream)}
 footer .brand{font-size:1.24rem}
 dialog{width:min(92vw,475px);max-width:100%;max-height:90svh;margin:auto;border:1px solid #ffffff38;border-radius:26px;background:radial-gradient(ellipse at 100% -30%,#2c4079,transparent 60%),#101a3b;color:var(--cream);padding:clamp(25px,4vw,40px);box-shadow:0 25px 70px #0005}
@@ -213,7 +213,13 @@ body:has(dialog[open]){overflow:hidden}
  .questions{gap:1rem}
  
  footer.frame{padding:2rem 0;flex-direction:column;align-items:flex-start;gap:1.4rem}
- .contact-card{left:0;right:auto}
+ /* The open address gets its own row below the links on phones. */
+ .footer-links{width:100%;display:grid;grid-template-columns:auto auto 1fr;align-items:baseline}
+ .footer-links>a{grid-area:1 / 1;z-index:1}
+ .footer-links>a+a{grid-column:2}
+ #contact{grid-area:1 / 1 / 2 / -1;min-width:0;scroll-margin-bottom:1.5rem}
+ #contact summary{width:max-content;margin-left:auto}
+ .contact-card{position:static;width:100%;max-width:100%;margin-top:.75rem;justify-content:space-between;gap:.25rem .75rem;padding:.55rem .8rem}
 }
 @media(max-width:550px){
  .brand{font-size:1.14rem;gap:.35rem}
