@@ -225,7 +225,7 @@ function drawExample(compare){
     }
   }
   $('#curve').setAttribute('aria-label',compare?'Simulated brightness of three stars, all dipping at the same time.':'Simulated brightness of one star, dipping briefly before recovering.');
-  $('#clue').textContent=compare?"Oh, crumbs. All three stars dimmed at once. Best check what the telescope was up to before we name the planet.":"Say your model picked out this star. See the dip? We’re already thinking of names for the planet.";
+  $('#clue').textContent=compare?"All three stars dim at once. We’d go back to the original images to see what else changed.":"A planet passing in front of the star could explain this dip.";
 }
 drawExample(false);
 $('#comparison').addEventListener('click',e=>{
