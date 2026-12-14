@@ -15,12 +15,23 @@ button[hidden],a[hidden],[hidden]{display:none!important}
 .landscape,#sky,.constellation{position:absolute;inset:0;pointer-events:none;z-index:-3}
 /* The illustration keeps its native proportions. Its dark upper margin blends into the sky above. */
 .landscape{
- background:url("astropop.png") center bottom/100% auto no-repeat;
+ background:url("astropop.png?v=moon") center bottom/100% auto no-repeat;
  -webkit-mask-image:linear-gradient(to top,#000 44vw,transparent 52vw);
  mask-image:linear-gradient(to top,#000 44vw,transparent 52vw)
 }
 .hero:after{content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,15,42,.18),transparent 14%,transparent 91%,rgba(10,13,35,.42))}
-#sky{z-index:-1;overflow:hidden}
+/* Moon centre (226,231) in the 1672 × 941 illustration. The picture scales
+   with the hero width and stays anchored to the bottom at every height. */
+.hero{container-type:inline-size}
+#sky{
+ z-index:-1;overflow:hidden;
+ --moon:radial-gradient(circle at 13.52% calc(100% - 42.46vw),transparent 4.5vw,#000 4.6vw);
+ -webkit-mask-image:var(--moon);
+ mask-image:var(--moon)
+}
+@supports (width:1cqw){
+ #sky{--moon:radial-gradient(circle at 13.52% calc(100% - 42.46cqw),transparent 4.05cqw,#000 4.15cqw)}
+}
 #sky b{position:absolute;background:#fff8dd;border-radius:100%;opacity:.35;box-shadow:0 0 2px #ffe9c266;animation:glint var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
 @keyframes glint{from{opacity:.08}to{opacity:.94}}
 .meteor{position:absolute;height:1px;width:100px;opacity:0;background:linear-gradient(to right,#fff7cb,transparent);border-radius:100%;transform-origin:left;animation:meteor 21s ease-in infinite}
