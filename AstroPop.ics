@@ -4,19 +4,22 @@ PRODID:-//UniverseTBD//AstroPop//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:astropop-20261217@universetbd.org
-DTSTAMP:20261212T221930Z
-SEQUENCE:7
+DTSTAMP:20261214T161800Z
+SEQUENCE:8
 DTSTART:20261217T173000Z
 DTEND:20261217T190000Z
 SUMMARY:AstroPop by UniverseTBD
-LOCATION:Online
-DESCRIPTION:Join us at AstroPop for a conversation about discoveries made 
- with AI. For the first hour\, we’ll share what we found and how we foun
- d it. Bring one slide if you’d like to present. You’re also very welc
- ome to listen in. We’ll spend the last half hour discussing how to orga
- nise ourselves across the AI\, astronomy and citizen science communities.
- \nShared slides: https://docs.google.com/presentation/d/1RI86jJlo0xnJJ7W8
- mE3t0GVR-IVVo6PO0MskwJm_wvc/edit?usp=drivesdk\nOnline. Meeting link to fo
- llow.
+LOCATION:https://meet.google.com/doo-ghss-kbx
+URL:https://meet.google.com/doo-ghss-kbx
+DESCRIPTION:Join Google Meet: https://meet.google.com/doo-ghss-kbx\nDial i
+ n (US): +1 567-351-1193  PIN: 480 854 468#\nMore phone numbers: https://t
+ el.meet/doo-ghss-kbx?pin=2087670291646\n\nJoin us at AstroPop for a conve
+ rsation about discoveries made with AI. For the first hour\, we’ll shar
+ e what we found and how we found it. Bring one slide if you’d like to p
+ resent. You’re also very welcome to listen in. We’ll spend the last h
+ alf hour discussing how to organise ourselves across the AI\, astronomy a
+ nd citizen science communities.\n\nShared slides: https://docs.google.com
+ /presentation/d/13QOA5TpGEcbPPkOW11BjyjAm5A7bGmi3sEwU2RgPeRY/edit?usp=sha
+ ring\nhttps://universetbd.org/AstroPop/\nContact: team@universetbd.org
 END:VEVENT
 END:VCALENDAR

@@ -1,7 +1,4 @@
 'use strict';
-// Add the meeting URL here. The Google Slides links live in index.html.
-const links = { room: '' };
-
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const start = new Date('2026-12-17T17:30:00Z');
@@ -15,8 +12,10 @@ function range(a, b, timeZone) {
   const print = d => format.format(d).replace(/[\u202f\u00a0]/g, ' ');
   let left=print(a),right=print(b);
   if(left.slice(-2)===right.slice(-2)) left=left.slice(0,-3);
-  if(dateLabel(a,timeZone)!==dateLabel(b,timeZone)) right+=' (+1 day)';
-  return left+'–'+right;
+  const zoneName = new Intl.DateTimeFormat('en-US',{timeZone,timeZoneName:'short'})
+    .formatToParts(a).find(part=>part.type==='timeZoneName')?.value || timeZone;
+  const overnight = dateLabel(a,timeZone)!==dateLabel(b,timeZone);
+  return left+'–'+right+'\u00a0'+zoneName+(overnight?' (+1 day)':'');
 }
 function showZone(zone) {
   const weekday=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long'});
@@ -42,23 +41,21 @@ zoneControl.addEventListener('change',()=>showZone(zoneControl.value));
 all('.local-time').forEach(el=>{
   const zone=local===pacific?'UTC':local;
   const day=dateLabel(start,zone)!==dateLabel(start,pacific)?dateLabel(start,zone)+' · ':'';
-  el.textContent=day+range(start,end,zone)+' '+(zone==='UTC'?'UTC':'in '+zone.split('/').pop().replaceAll('_',' '));
+  const city=zone==='UTC'?'':' in '+zone.split('/').pop().replaceAll('_',' ');
+  el.textContent=day+range(start,end,zone)+city;
 });
-const roomReady=links.room.startsWith('https://');
-function enableLink(selector,link){
-  const a=$(selector);a.href=link;a.hidden=false;
-  const sibling=a.nextElementSibling;
-  sibling.classList.replace('primary','outline');
-}
-if(roomReady){
-  enableLink('[data-room]',links.room);
-  all('[data-room-note]').forEach(e=>e.textContent='We’re meeting online. See you there!');
-  $('[data-join-label]').textContent='Join AstroPop';
-  $('[data-calendar-note]').textContent='The calendar event includes the meeting link.';
-}
-const pageURL=location.protocol==='https:' ? location.origin+location.pathname : '';
-const details=['Join us at AstroPop for a conversation about discoveries made with AI. For the first hour, we’ll share what we found and how we found it. Bring one slide if you’d like to present. You’re also very welcome to listen in. We’ll spend the last half hour discussing how to organise ourselves across the AI, astronomy and citizen science communities.','Shared slides: '+$('[data-deck]').href,roomReady?'Join us at '+links.room:'Online. Meeting link to follow.',pageURL].filter(Boolean).join('\n');
-const place=roomReady?links.room:'Online';
+const place=$('[data-room]').href;
+const details=[
+  'Join Google Meet: '+place,
+  'Dial in (US): '+$('#dial').textContent+'  PIN: '+$('#pin').textContent,
+  'More phone numbers: '+$('#more-numbers').href,
+  '',
+  'Join us at AstroPop for a conversation about discoveries made with AI. For the first hour, we’ll share what we found and how we found it. Bring one slide if you’d like to present. You’re also very welcome to listen in. We’ll spend the last half hour discussing how to organise ourselves across the AI, astronomy and citizen science communities.',
+  '',
+  'Shared slides: '+$('[data-deck]').href,
+  'https://universetbd.org/AstroPop/',
+  'Contact: '+$('#contact-email').textContent
+].join('\n');
 const calendarParams=new URLSearchParams({action:'TEMPLATE',text:'AstroPop by UniverseTBD',dates:'20261217T173000Z/20261217T190000Z',details,location:place});
 $('#google').href='https://calendar.google.com/calendar/render?'+calendarParams;
 function calendarFile(){
@@ -71,7 +68,7 @@ function calendarFile(){
     }
     return lineOut;
   };
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UniverseTBD//AstroPop//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:astropop-20261217@universetbd.org','DTSTAMP:20261212T221930Z','SEQUENCE:7','DTSTART:20261217T173000Z','DTEND:20261217T190000Z','SUMMARY:AstroPop by UniverseTBD','LOCATION:'+esc(place),'DESCRIPTION:'+esc(details),'END:VEVENT','END:VCALENDAR',''].map(folded).join('\r\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UniverseTBD//AstroPop//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:astropop-20261217@universetbd.org','DTSTAMP:20261214T161800Z','SEQUENCE:8','DTSTART:20261217T173000Z','DTEND:20261217T190000Z','SUMMARY:AstroPop by UniverseTBD','LOCATION:'+esc(place),'URL:'+place,'DESCRIPTION:'+esc(details),'END:VEVENT','END:VCALENDAR',''].map(folded).join('\r\n');
 }
 $('#ical').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(calendarFile());
 
